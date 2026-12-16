@@ -1208,7 +1208,7 @@ bool Solver::analyze_conflict(unsigned falsified, Reference reason)
   std::vector<unsigned> reinserting_reasons;
   if (size == 1){
     for (auto lit: trail){
-      if (index(lit) != index(not_uip) && important[index(lit)] != 0 && (reasons[index(lit)] == DECISION_REASON || (reasons[index(lit)] == BACKTRUE_REASON && levels[index(lit)] < levels[index(not_uip)]))){
+      if (index(lit) != index(not_uip) && (!projected || important[index(lit)] != 0) && (reasons[index(lit)] == DECISION_REASON || (reasons[index(lit)] == BACKTRUE_REASON && levels[index(lit)] < levels[index(not_uip)]))){
         reinserting_lits.push_back(lit);
         reinserting_reasons.push_back(reasons[index(lit)]);
       }
